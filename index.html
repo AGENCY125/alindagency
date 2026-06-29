@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نوژەن ٧ - سیستەمێ کڕێکاران</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --bg-body: #2c3e50;
+            --bg-container: white;
+            --text-color: #333;
+            --border-color: #ccc;
+            --table-border: #e0e0e0;
+            --input-bg: var(--light);
+        }
+
+        /* ستایلێن تایبەت ب Dark Mode */
+        [data-theme="dark"] {
+            --bg-body: #1a252f;
+            --bg-container: #2c3e50;
+            --text-color: #f8f9fa;
+            --border-color: #4f5d73;
+            --table-border: #4f5d73;
+            --input-bg: #34495e;
+            --light: #34495e;
+        }
+        
+        /* ڕێکخستنا گشتی بۆ مۆبایلان */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 10px;
+            color: var(--text-color);
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--bg-container);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        
+        /* ئایکۆنا گۆڕینا مۆدی (Dark Mode Toggle) */
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+            width: auto;
+            z-index: 10;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 5px;
+            padding-right: 35px;
+        }
+
+        [data-theme="dark"] h1 {
+            color: #ecf0f1;
+        }
+        
+        h2 {
+            font-size: 18px;
+            text-align: center;
+            color: #555;
+            margin-top: 0;
+        }
+
+        [data-theme="dark"] h2 {
+            color: #bdc3c7;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        [data-theme="dark"] button {
+            background-color: #1abc9c;
+        }
+        
+        /* خشتە (Table) */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 530px; /* کێمەک زێدەکر داکو پشکۆژا نوو جهێ خۆ بگریت */
+        }
+        
+        th, td {
+            border: 1px solid var(--table-border);
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] th {
+            background-color: #1a252f;
+        }
+
+        tfoot td {
+            background-color: var(--light);
+            font-weight: bold;
+        }
+        
+        .btn-view {
+            background: #3498db;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        /* مۆدال (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .modal-content {
+            background: var(--bg-container);
+            color: var(--text-color);
+            padding: 20px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-btn {
+            background: var(--danger);
+            color: white;
+            float: left;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: auto;
+            margin-top: 0;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 15px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            direction: ltr;
+        }
+
+        [data-theme="dark"] footer {
+            background-color: #1a252f;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 20px; }
+            h2 { font-size: 15px; }
+            body { padding: 5px; }
+            .container { padding: 10px; }
+            th, td { padding: 8px 4px; font-size: 12px; }
+            .theme-toggle { top: 12px; right: 12px; font-size: 22px; }
+            .btn-view, .btn-delete { padding: 4px 6px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">◑</button>
+
+    <h2>WAAR </h2>
+    <h1>PROJE NOJAN 7</h1>
+    
+    <div class="form-group">
+        <label>ناڤێ کڕێکاری:</label>
+        <input type="text" id="workerName" placeholder="بۆ نموونە : نافئ كريكارى">
+    </div>
+    <div class="form-group">
+        <label>کریێ ڕۆژانە (دینار):</label>
+        <input type="number" id="workerWage" placeholder="بۆ نموونە : بهايئ كرئيا وى">
+    </div>
+    <div class="form-group">
+        <label>جۆرێ کارێ وی:</label>
+        <input type="text" id="workerJob" placeholder="بۆ نموونە : كارئ وى">
+    </div>
+    <button onclick="addAttendance()">تۆمارکرنا هاتنا کڕێکاری</button>
+
+    <hr style="margin: 25px 0; border: 0; border-top: 1px dashed #ccc;">
+
+    <h2>ڕاپۆرتا دوماهیا هەیڤێ</h2>
+
+    <div class="form-group" style="margin-bottom: 15px;">
+        <label>گەڕیان ب دووڤ ناڤێ کڕێکاری:</label>
+        <input type="text" id="searchWorker" placeholder="ناڤێ کڕێکاری بنفيسە بۆ ديتنێ..." oninput="renderSummaryTable()">
+    </div>
+    
+    <div class="table-responsive">
+        <table id="summaryTable">
+            <thead>
+                <tr>
+                    <th>ناڤێ کڕێکاری</th>
+                    <th>ڕۆژێن هاتی</th>
+                    <th>کۆما پارەی</th>
+                    <th>کردارارن</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2" style="text-align: left; padding-left: 20px;">کۆما گشتی یا پارەی:</td>
+                    <td id="totalAllMoney" style="color: #2ecc71; font-weight: bold;">0 د.ع</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <footer>
+        <p style="margin: 0;">&copy; <span id="year"></span>ALENDAGENCY@GMAIL.COM</p>
+        <p style="margin: 0;">&copy; <span id="year"></span>07501703448</p>
+
+    </footer>
+</div>
+
+<div id="historyModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">كرتن</button>
+        <h3 id="modalTitle" style="margin-top: 5px;"></h3>
+        <div class="table-responsive">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>بەروار و دەم</th>
+                        <th>کار</th>
+                        <th>کرێ</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let database = JSON.parse(localStorage.getItem('nojen7_db')) || {};
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? '☼' : '🌒';
+
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        let newTheme = 'light';
+        
+        if (currentTheme === 'light') {
+            newTheme = 'dark';
+            document.getElementById('themeToggle').textContent = '☼';
+        } else {
+            document.getElementById('themeToggle').textContent = '🌒';
+        }
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    }
+
+    function saveToStorage() {
+        localStorage.setItem('nojen7_db', JSON.stringify(database));
+        renderSummaryTable();
+    }
+
+    function addAttendance() {
+        const name = document.getElementById('workerName').value.trim();
+        const wage = parseFloat(document.getElementById('workerWage').value);
+        const job = document.getElementById('workerJob').value.trim();
+
+        if(!name || !wage || !job) {
+            alert('هیڤیە هەمی خانان تژی بکە!');
+            return;
+        }
+
+        const now = new Date();
+        const dateTimeString = now.toLocaleDateString('ku-Arab') + ' ' + now.toLocaleTimeString('ku-Arab', {hour: '2-digit', minute:'2-digit'});
+
+        if(!database[name]) {
+            database[name] = {
+                totalDays: 0,
+                totalMoney: 0,
+                history: []
+            };
+        }
+
+        database[name].totalDays += 1;
+        database[name].totalMoney += wage;
+        database[name].history.push({
+            timestamp: dateTimeString,
+            job: job,
+            wage: wage
+        });
+
+        document.getElementById('workerName').value = '';
+        document.getElementById('workerWage').value = '';
+        document.getElementById('workerJob').value = '';
+
+        alert(`هاتنا (${name}) هاتە تۆمارکرن`);
+        saveToStorage();
+    }
+
+    function renderSummaryTable() {
+        const tbody = document.querySelector('#summaryTable tbody');
+        const searchQuery = document.getElementById('searchWorker').value.trim().toLowerCase();
+        tbody.innerHTML = '';
+
+        let totalAllMoney = 0;
+
+        for (let name in database) {
+            if (searchQuery && !name.toLowerCase().includes(searchQuery)) {
+                continue;
+            }
+
+            const worker = database[name];
+            totalAllMoney += worker.totalMoney;
+
+            const row = `<tr>
+                <td><strong>${name}</strong></td>
+                <td>${worker.totalDays} ڕۆژ</td>
+                <td style="color: #2ecc71; font-weight: bold;">${worker.totalMoney.toLocaleString()} د.ع</td>
+                <td>
+                    <span class="btn-view" onclick="showHistory('${name}')">بینین</span>
+                    <span class="btn-delete" onclick="deleteWorker('${name}')">ژئبرن</span>
+                </td>
+            </tr>`;
+            tbody.innerHTML += row;
+        }
+
+        document.getElementById('totalAllMoney').textContent = totalAllMoney.toLocaleString() + ' د.ع';
+    }
+
+    // فەنکشنا سڕینەوەیا کڕێکاری
+    function deleteWorker(name) {
+        const confirmDelete = confirm(`ژئبرنا هەمی داتایێن کڕێکار (${name})؟`);
+        if (confirmDelete) {
+            delete database[name];
+            saveToStorage();
+            alert(`کڕێکار (${name}) ب سەرکەفتنی هاتە ژئبرن.`);
+        }
+    }
+
+    function showHistory(name) {
+        const worker = database[name];
+        document.getElementById('modalTitle').innerText = `مێژوویا: ${name}`;
+        const tbody = document.querySelector('#historyTable tbody');
+        tbody.innerHTML = '';
+
+        worker.history.forEach(event => {
+            const row = `<tr>
+                <td>${event.timestamp}</td>
+                <td>${event.job}</td>
+                <td>${event.wage.toLocaleString()} د.ع</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+
+        document.getElementById('historyModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('historyModal').style.display = 'none';
+    }
+
+    renderSummaryTable();
+</script>
+
+</body>
+</html>
